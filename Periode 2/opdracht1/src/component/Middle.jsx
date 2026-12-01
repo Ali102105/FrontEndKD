@@ -4,13 +4,37 @@ import bloem2 from "../assets/Bloem2.jpg";
 import bloem3 from "../assets/Bloem3.jpg";
 import { useEffect, useState } from "react";
 
+const apiKey = import.meta.env.VITE_API_NINJAS_KEY;
+
 function Middle() {
   const [categories, setCategories] = useState([]);
+  const [animals, setAnimals] = useState([]);
+  const [animalError, setAnimalError] = useState("");
+
   useEffect(() => {
     fetch("/categories.json")
       .then((response) => response.json())
       .then((data) => setCategories(data));
   }, []);
+
+  useEffect(() => {
+    if (!apiKey) {
+      return;
+    }
+
+    fetch("https://api.api-ninjas.com/v1/animals?name=a", {
+      headers: { "X-Api-Key": apiKey },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`API-verzoek mislukt (${response.status}).`);
+        }
+        return response.json();
+      })
+      .then((data) => setAnimals(data))
+      .catch((error) => setAnimalError(error.message));
+  }, []);
+
   return (
     <>
       <main className="container py-5">
@@ -83,11 +107,30 @@ function Middle() {
           </div>
         </div>
 
+
+        <h2 className="Center">Roses</h2>
         <section id="card">
           {categories.map((category) => (
             <div className="Card p-2 h-auto text-dark" key={category.id}>
               <h3 className="h5">{category.title}</h3>
               <p className="mb-0">{category.description}</p>
+            </div>
+          ))}
+        </section>
+        <h2 className="Center">Animals</h2>
+        <section id="Animal">
+          {!apiKey && (
+            <p role="alert">
+              API-sleutel ontbreekt. Vul VITE_API_NINJAS_KEY in .env.local in.
+            </p>
+          )}
+          {animalError && <p role="alert">{animalError}</p>}
+          {animals.slice(0, 8).map((animal) => (
+            <div className="Animal p-2 h-auto text-dark" key={animal.name}>
+              <h3 className="h5">{animal.name}</h3>
+              <p className="mb-0">
+                Locaties: {animal.locations?.join(", ") || "Onbekend"}
+              </p>
             </div>
           ))}
         </section>

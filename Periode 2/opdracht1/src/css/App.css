@@ -22,7 +22,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 120px;
+  margin-top: 30px;
 }
 
 .Card {
@@ -37,8 +37,30 @@ body {
   border-radius: 10px;
 }
 
+#Animal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.Animal {
+  height: 75px;
+  background-color: aliceblue;
+  border-radius: 10px;
+}
+
+.Center {
+  text-align: center;
+  margin-top: 40px;
+  color: aliceblue;
+}
+
 @media (max-width: 575.98px) {
   #card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #Animal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

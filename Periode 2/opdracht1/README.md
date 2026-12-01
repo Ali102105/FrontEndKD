@@ -1,3 +1,13 @@
+## API-sleutel instellen
+
+Zet je API Ninjas-sleutel in `.env.local` in de hoofdmap van dit project:
+
+```env
+VITE_API_NINJAS_KEY=plak_hier_je_eigen_sleutel
+```
+
+`.env.local` wordt door Git genegeerd. Herstart daarna de ontwikkelserver. Ontbreekt de sleutel, dan meldt de pagina dat ook. Deel of commit je sleutel niet. Let op: een sleutel die vanuit een browserapp wordt gebruikt, is zichtbaar voor bezoekers; gebruik voor productie een backend-proxy. Is een sleutel al openbaar gemaakt, trek die dan in en maak een nieuwe aan.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
